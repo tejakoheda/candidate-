@@ -18,6 +18,8 @@ const ProfileCreation = () => {
     preferredJobRole: '',
     preferredSalary: '',
     experienceLevel: '',
+    opportunityType: '', // internship, full-time
+    internshipType: '', // it, non-it
     workMode: 'any', // remote, hybrid, onsite, any
     currentExp: {
       company: '',
@@ -427,6 +429,41 @@ const ProfileCreation = () => {
                   <option value="onsite">On-site</option>
                 </select>
               </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700">
+                  Opportunity Type
+                </label>
+                <select
+                  name="opportunityType"
+                  className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm p-2 border"
+                  value={formData.opportunityType}
+                  onChange={handleChange}
+                >
+                  <option value="">Select Opportunity</option>
+                  <option value="full-time">Full-time</option>
+                  <option value="internship">Internship</option>
+                </select>
+              </div>
+              {formData.opportunityType === 'internship' && (
+                <div>
+                  <label className="block text-sm font-medium text-gray-700">
+                    Internship Type
+                  </label>
+                  <select
+                    name="internshipType"
+                    className="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm p-2 border"
+                    value={formData.internshipType}
+                    onChange={handleChange}
+                  >
+                    <option value="">Select Domain</option>
+                    <option value="it">IT Domain</option>
+                    <option value="non-it">Non-IT</option>
+                  </select>
+                </div>
+              )}
             </div>
 
             <div className="border-t pt-4">

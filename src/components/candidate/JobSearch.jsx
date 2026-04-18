@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { FaSearch, FaMapMarkerAlt, FaBriefcase, FaDollarSign, FaFilter, FaBookmark } from "react-icons/fa";
 import { Link } from "react-router-dom";
 
@@ -9,10 +9,28 @@ const JobSearch = () => {
   const [experienceLevel, setExperienceLevel] = useState("");
   const [salaryRange, setSalaryRange] = useState("");
   const [workMode, setWorkMode] = useState("");
+  const [category, setCategory] = useState("");
   const [sortBy, setSortBy] = useState("relevance");
   const [showFilters, setShowFilters] = useState(false);
   const [searchResults, setSearchResults] = useState([]);
   const [savedSearches, setSavedSearches] = useState([]);
+  const [candidateSkills, setCandidateSkills] = useState([]);
+
+  // Load preferences from profile on mount
+  useEffect(() => {
+    const savedProfile = localStorage.getItem("userProfile");
+    if (savedProfile) {
+      const parsed = JSON.parse(savedProfile);
+      if (parsed.skills) setCandidateSkills(parsed.skills);
+      if (parsed.preferredJobRole) setSearchQuery(parsed.preferredJobRole);
+      if (parsed.workMode && parsed.workMode !== 'any') setWorkMode(parsed.workMode);
+    }
+  }, []);
+
+  useEffect(() => {
+    handleSearch();
+    // eslint-disable-next-line
+  }, [searchQuery, location, jobType, workMode, category, sortBy, experienceLevel, salaryRange]);
 
   const handleSearch = () => {
     // Simulate search results with filters
@@ -22,11 +40,12 @@ const JobSearch = () => {
         title: "Senior Full Stack Developer",
         company: "Tech Corp",
         location: "San Francisco, CA",
-        type: "Full-time",
+        type: "full-time",
+        category: "IT",
         salary: "$120k - $150k",
         posted: "2 days ago",
-        experience: "5-8 years",
-        workMode: "Hybrid",
+        experience: "senior",
+        workMode: "hybrid",
         skills: ["React", "Node.js", "MongoDB"],
       },
       {
@@ -34,11 +53,12 @@ const JobSearch = () => {
         title: "React Developer",
         company: "StartupXYZ",
         location: "Remote",
-        type: "Full-time",
+        type: "full-time",
+        category: "IT",
         salary: "$90k - $120k",
         posted: "5 days ago",
-        experience: "2-5 years",
-        workMode: "Remote",
+        experience: "mid",
+        workMode: "remote",
         skills: ["React", "JavaScript", "TypeScript"],
       },
       {
@@ -46,38 +66,90 @@ const JobSearch = () => {
         title: "Frontend Engineer",
         company: "Design Co",
         location: "New York, NY",
-        type: "Contract",
+        type: "contract",
+        category: "IT",
         salary: "$80k - $100k",
         posted: "1 week ago",
-        experience: "3-5 years",
-        workMode: "On-site",
+        experience: "mid",
+        workMode: "onsite",
         skills: ["Vue.js", "CSS", "HTML"],
       },
+      {
+        id: 4,
+        title: "Marketing Manager",
+        company: "Global Sales",
+        location: "Chicago, IL",
+        type: "full-time",
+        category: "Non-IT",
+        salary: "$70k - $90k",
+        posted: "3 days ago",
+        experience: "mid",
+        workMode: "hybrid",
+        skills: ["SEO", "Marketing", "Communication"],
+      },
+      {
+        id: 5,
+        title: "Web Development Intern",
+        company: "NextGen Tech",
+        location: "Remote",
+        type: "internship",
+        category: "Internships",
+        salary: "$20k - $30k",
+        posted: "1 day ago",
+        experience: "fresher",
+        workMode: "remote",
+        skills: ["HTML", "CSS", "JS", "React"],
+      }
     ];
 
     // Apply filters
     let filtered = mockResults;
+    
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      filtered = filtered.filter(job => 
+        job.title.toLowerCase().includes(q) || 
+        job.skills.some(skill => skill.toLowerCase().includes(q))
+      );
+    }
+    
     if (location) {
       filtered = filtered.filter((job) =>
         job.location.toLowerCase().includes(location.toLowerCase())
       );
     }
     if (jobType) {
-      filtered = filtered.filter((job) => job.type.toLowerCase() === jobType.toLowerCase());
+      filtered = filtered.filter((job) => job.type === jobType);
     }
     if (workMode) {
-      filtered = filtered.filter((job) => job.workMode.toLowerCase() === workMode.toLowerCase());
+      filtered = filtered.filter((job) => job.workMode === workMode);
+    }
+    if (category) {
+      filtered = filtered.filter((job) => job.category.toLowerCase() === category.toLowerCase());
+    }
+    if (experienceLevel) {
+      filtered = filtered.filter((job) => job.experience === experienceLevel);
     }
 
     // Apply sorting
     if (sortBy === "date") {
-      filtered.sort((a, b) => (a.posted.includes("day") ? -1 : 1));
+      // eslint-disable-next-line
+      filtered.sort((a, _b) => (a.posted.includes("day") ? -1 : 1));
     } else if (sortBy === "salary-high") {
       filtered.sort((a, b) => {
         const aSalary = parseInt(a.salary.match(/\d+/)?.[0] || 0);
         const bSalary = parseInt(b.salary.match(/\d+/)?.[0] || 0);
         return bSalary - aSalary;
       });
+    }
+
+    // Calculate match percentage
+    if (candidateSkills.length > 0) {
+       filtered = filtered.map(job => {
+          const matched = job.skills.filter(req => candidateSkills.some(cs => cs.toLowerCase() === req.toLowerCase())).length;
+          const matchPercent = Math.round((matched / job.skills.length) * 100);
+          return { ...job, matchPercent };
+       });
     }
 
     setSearchResults(filtered);
@@ -92,6 +164,7 @@ const JobSearch = () => {
       experienceLevel,
       salaryRange,
       workMode,
+      category,
       createdAt: new Date().toLocaleDateString(),
     };
     setSavedSearches([...savedSearches, searchCriteria]);
@@ -105,6 +178,7 @@ const JobSearch = () => {
     setExperienceLevel(search.experienceLevel);
     setSalaryRange(search.salaryRange);
     setWorkMode(search.workMode);
+    setCategory(search.category || "");
   };
 
   return (
@@ -151,7 +225,23 @@ const JobSearch = () => {
 
         {/* Advanced Filters */}
         {showFilters && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t">
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4 pt-4 border-t">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-1">
+                Category
+              </label>
+              <select
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 text-sm"
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+              >
+                <option value="">All Categories</option>
+                <option value="IT">IT</option>
+                <option value="Non-IT">Non-IT</option>
+                <option value="Internships">Internships</option>
+              </select>
+            </div>
+
             <div>
               <label className="block text-sm font-medium text-gray-700 mb-1">
                 Location
@@ -327,14 +417,19 @@ const JobSearch = () => {
                     ))}
                   </div>
                 </div>
-                <div className="ml-4 flex flex-col gap-2">
+                <div className="ml-4 flex flex-col gap-2 items-end">
+                  {job.matchPercent !== undefined && (
+                    <div className={`px-4 py-1.5 rounded-full text-sm font-bold border ${job.matchPercent >= 70 ? 'bg-green-50 text-green-700 border-green-200' : job.matchPercent >= 40 ? 'bg-yellow-50 text-yellow-700 border-yellow-200' : 'bg-gray-50 text-gray-700 border-gray-200'}`}>
+                       🎯 {job.matchPercent}% Match
+                    </div>
+                  )}
                   <Link
                     to={`/candidate/job/${job.id}`}
-                    className="px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 text-center"
+                    className="w-full px-6 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 text-center"
                   >
                     View Details
                   </Link>
-                  <button className="px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">
+                  <button className="w-full px-6 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300">
                     Quick Apply
                   </button>
                 </div>

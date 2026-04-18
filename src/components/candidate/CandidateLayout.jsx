@@ -12,10 +12,9 @@ import {
   FaUserShield,
   FaFileAlt,
   FaMapMarkerAlt,
-  FaEye,
-  FaUserFriends,
   FaBookmark,
-  FaBriefcase,
+  FaFilePdf,
+  FaChartLine,
 } from "react-icons/fa";
 
 const CandidateLayout = ({ children }) => {
@@ -134,6 +133,27 @@ const CandidateLayout = ({ children }) => {
                 <FaRobot className="h-5 w-5 mb-0.5" />
                 <span>AI</span>
               </Link>
+
+              {/* Hike Calculator */}
+              <div className="relative flex items-center justify-center ml-2 mr-3 pb-1">
+                 <Link
+                   to="/candidate/hike-calculator"
+                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wide transition-all shadow hover:shadow-lg transform hover:-translate-y-0.5 ${
+                     isActive("/candidate/hike-calculator")
+                       ? "bg-gradient-to-r from-primary-600 to-blue-600 text-white ring-2 ring-offset-1 ring-primary-300"
+                       : "bg-gradient-to-r from-emerald-500 to-teal-500 text-white hover:from-emerald-600 hover:to-teal-600"
+                   }`}
+                   title="Hike Calculator"
+                 >
+                   <FaChartLine className="h-3.5 w-3.5 drop-shadow-md" />
+                   <span>Hike Calc</span>
+                 </Link>
+                 {/* Sparkle/Ping indicator to make it POP */}
+                 <span className="absolute -top-0.5 -right-1.5 flex h-3 w-3">
+                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75"></span>
+                   <span className="relative inline-flex rounded-full h-3 w-3 border-2 border-white bg-yellow-500"></span>
+                 </span>
+              </div>
 
               {/* Admin Switch */}
               {isAdmin && (
@@ -324,6 +344,28 @@ const CandidateLayout = ({ children }) => {
                 >
                   <FaUpload className="h-4 w-4" />
                   <span>Upload Resume</span>
+                </Link>
+                <Link
+                  to="/candidate/resume-builder"
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
+                    isActive("/candidate/resume-builder")
+                      ? "bg-primary-50 text-primary-600 font-medium"
+                      : "text-gray-700 hover:bg-gray-50"
+                  }`}
+                >
+                  <FaFilePdf className="h-4 w-4" />
+                  <span>Resume Builder</span>
+                </Link>
+                <Link
+                  to="/candidate/interview-questions"
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
+                    isActive("/candidate/interview-questions")
+                      ? "bg-primary-50 text-primary-600 font-medium"
+                      : "text-gray-700 hover:bg-gray-50"
+                  }`}
+                >
+                  <FaChartLine className="h-4 w-4" />
+                  <span>Interview Prep</span>
                 </Link>
               </nav>
             </div>

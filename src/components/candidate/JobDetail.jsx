@@ -8,7 +8,6 @@ import {
   FaBuilding,
   FaStar,
   FaCheck,
-  FaTimes,
   FaBookmark,
   FaShare,
   FaLaptopCode,

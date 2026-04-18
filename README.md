@@ -1,243 +1,99 @@
-# Jobs Portal - Installation & Setup Guide
+# One Step B 
 
-## Prerequisites
+One Step B is a premium, state-of-the-art HR Portal designed for seamless recruitment and job seeking. Built with a focus on high-fidelity UI/UX, the platform caters to three distinct users: **Candidates**, **Recruiters**, and **Admins**.
 
-Before installing, make sure you have:
-- **Node.js** (version 16.x or higher recommended)
-- **npm** (comes with Node.js) or **yarn**
+ Project Status: Frontend Complete
+The frontend architecture, design system, and core user flows are implemented. All data interactions are currently handled via **Mock Data** and **LocalStorage**, making it ready for Backend Integration.
 
-Check your versions:
-```bash
-node --version
-npm --version
-```
+ Key Features Implemented
 
-## Installation Steps
+### Candidate Portal (Premium)
 
-### 1. Clone the Repository
-```bash
-git clone <repository-url>
-cd "jobs portal"
-```
+- **AI-Powered Resume Builder**: 3 Professional templates (Modern, Classic, Creative) with live preview and PDF export.
+- **Interview Prep Library**: Role-based question bank with "Hot Topic" markers for Frontend, Backend, and Cloud.
+- **Verified Certifications**: Dedicated section to showcase professional achievements and courses.
+- **Hike Calculator Pro**: Advanced compensation tool with monthly impact analysis.
+- **Smart Chatbot**: Global AI assistant with Q&A capabilities.
 
-### 2. Install Dependencies
+---
 
-**Using npm:**
-```bash
-npm install
-```
+###  Recruiter Portal (Alpha)
 
-**Using yarn (alternative):**
-```bash
-yarn install
-```
+- **Advanced Dashboard**: Real-time stats with % increase/decrease indicators (Green/Red).
+- **Intelligent Match Score**: Precise matching logic (Skills matched / Total required) with detailed match breakdown.
+- **Candidate Skill-Grid**: Quick filters for Frontend, Backend, and Cloud roles.
+- **Category Filters**: Dedicated search for IT, Non-IT, and Internships.
+- **Elite Clients Section**: Management of partner company profiles.
+- **Direct Calling**: One-click `tel:` integration for instant candidate contact.
 
-**Using pnpm (alternative):**
-```bash
-pnpm install
-```
+###  Admin Portal
+- **Centralized Dashboard**: High-level statistics of the platform.
+- **Job Management**: Complete UI to view, activate, deactivate, or delete job postings.
+- **User & Client Management**: Interfaces to manage the platform's user base and partner clients.
 
-## Troubleshooting npm install Issues
+###  Authentication & Security
+- **Multi-Role Login**: Support for Candidate, Recruiter, and Admin roles.
+- **JWT-Based Architecture**: Mock JWT implementation to simulate real production authentication flows.
+- **Social & OTP Login**: UI and mock logic for Google/GitHub/LinkedIn and Phone OTP authentication.
+- **Protected Routes**: Secure page access based on authentication status and user roles.
 
-### Issue 1: Permission Errors
-**Error:** `EACCES: permission denied`
+---
 
-**Solution:**
-```bash
-# On macOS/Linux
-sudo npm install
+##  Tech Stack
+- **Framework**: React 18 (Vite)
+- **Styling**: Tailwind CSS (Modular & Utility-first)
+- **Icons**: React Icons (Font Awesome)
+- **Global State**: React Context API (Auth & User State)
+- **Navigation**: React Router DOM v6
+- **Notifications**: React Hot Toast
 
-# OR better: Fix npm permissions (recommended)
-mkdir ~/.npm-global
-npm config set prefix '~/.npm-global'
-export PATH=~/.npm-global/bin:$PATH
-```
+---
 
-### Issue 2: Network/Connection Issues
-**Error:** `ETIMEDOUT` or `ECONNREFUSED`
+##  Recent Modifications & Cleanup
+- **Linter Optimization**: Resolved all major linting errors (`no-unused-vars`, `no-undef`, `react/no-unescaped-entities`).
+- **Code Refinement**: Removed unused imports across 15+ files to optimize build size.
+- **UI Logic Fixes**: Fixed `useEffect` missing imports and corrected sorting logic in Job Search.
+- **Design Polish**: Enhanced the "Hike Calculator" and "Auto Apply" banners with modern gradients and micro-animations.
 
-**Solution:**
-```bash
-# Clear npm cache
-npm cache clean --force
+---
 
-# Try with different registry
-npm install --registry https://registry.npmjs.org/
+##  What Needs to be Implemented (Future Roadmap)
 
-# Or use yarn
-npm install -g yarn
-yarn install
-```
+### 1. Backend Integration (High Priority)
+- Transition from `localStorage` to a real API (Node.js/Express or similar).
+- Implement actual database persistence (MongoDB/PostgreSQL).
 
-### Issue 3: Node Version Mismatch
-**Error:** `The engine "node" is incompatible`
+### 2. Real AI Services
+- Integrate OpenAI/Gemini API for the **AI Assistant**.
+- Implement real NLP-based **Resume Parsing** (currently mocked).
 
-**Solution:**
-```bash
-# Install/use correct Node version
-# Using nvm (Node Version Manager)
-nvm install 18
-nvm use 18
+### 3. File Storage
+- Setup AWS S3 or Cloudinary for actual **Resume Uploads**.
 
-# Or download from nodejs.org
-```
+### 4. Communication
+- Implement real-time notifications via WebSockets.
+- Email integration for application status updates.
 
-### Issue 4: Missing node_modules folder
-**Solution:**
-```bash
-# Delete package-lock.json and node_modules if they exist
-rm -rf node_modules package-lock.json
+### 5. Advanced Analytics
+- Real charts (using Recharts or Chart.js) for Admin and Recruiter dashboards.
 
-# Clear npm cache
-npm cache clean --force
+---
 
-# Install fresh
-npm install
-```
+## ⚙️ Installation & Setup
 
-### Issue 5: Corrupted node_modules
-**Solution:**
-```bash
-# Remove node_modules and package-lock.json
-rm -rf node_modules package-lock.json
-
-# Clear cache
-npm cache clean --force
-
-# Reinstall
-npm install
-```
-
-### Issue 6: Python/Node-gyp Errors (on Windows)
-**Error:** `node-gyp` or `python` related errors
-
-**Solution:**
-```bash
-# Install Windows Build Tools
-npm install --global windows-build-tools
-
-# Or install Visual Studio Build Tools manually
-```
-
-### Issue 7: SSL Certificate Errors
-**Error:** `UNABLE_TO_VERIFY_LEAF_SIGNATURE`
-
-**Solution:**
-```bash
-# Temporary fix (not recommended for production)
-npm config set strict-ssl false
-
-# Better: Update npm and certificates
-npm install -g npm@latest
-```
-
-## Alternative Installation Methods
-
-### Using Yarn
-```bash
-# Install yarn globally
-npm install -g yarn
-
-# Install dependencies
-yarn install
-```
-
-### Using pnpm
-```bash
-# Install pnpm globally
-npm install -g pnpm
-
-# Install dependencies
-pnpm install
-```
-
-## Running the Application
-
-After successful installation:
-
-```bash
-# Start development server
-npm run dev
-
-# The app will be available at:
-# http://localhost:3000
-```
-
-## Common Commands
-
-```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Preview production build
-npm run preview
-
-# Run linter
-npm run lint
-```
-
-## If All Else Fails
-
-1. **Check Node.js version:**
+1. **Clone the project**
    ```bash
-   node --version  # Should be 16.x or higher
+   git clone <repo-url>
    ```
-
-2. **Update npm:**
+2. **Install Dependencies**
    ```bash
-   npm install -g npm@latest
+   npm install
    ```
-
-3. **Try with verbose logging:**
+3. **Run in Development**
    ```bash
-   npm install --verbose
+   npm run dev
    ```
-
-4. **Check for specific package errors:**
+4. **Build for Production**
    ```bash
-   npm install <package-name> --verbose
+   npm run build
    ```
-
-5. **Use alternative package manager:**
-   - Try `yarn` or `pnpm` instead of `npm`
-
-## System Requirements
-
-- **Node.js:** 16.x or higher (18.x recommended)
-- **npm:** 8.x or higher
-- **Operating System:** Windows, macOS, or Linux
-
-## Getting Help
-
-If you're still facing issues:
-1. Check the error message carefully
-2. Search for the specific error on Stack Overflow
-3. Make sure your Node.js and npm are up to date
-4. Try using `yarn` or `pnpm` as alternatives
-
-## Quick Fix Script
-
-Run these commands in order:
-
-```bash
-# 1. Remove existing files
-rm -rf node_modules package-lock.json
-
-# 2. Clear cache
-npm cache clean --force
-
-# 3. Update npm
-npm install -g npm@latest
-
-# 4. Install dependencies
-npm install
-
-# 5. Start the app
-npm run dev
-```

@@ -7,12 +7,11 @@ import {
   FaFileAlt,
   FaChartBar,
   FaSignOutAlt,
-  FaUser,
   FaUserTie,
 } from 'react-icons/fa'
 
 const AdminLayout = ({ children }) => {
-  const { user, logout, isAdmin } = useAuth()
+  const { user, logout } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
 
@@ -122,6 +121,17 @@ const AdminLayout = ({ children }) => {
             >
               <FaChartBar className="h-5 w-5" />
               <span>Analytics</span>
+            </Link>
+            <Link
+              to="/admin/clients"
+              className={`flex items-center gap-3 px-4 py-3 rounded-lg ${
+                isActive('/admin/clients')
+                  ? 'bg-primary-50 text-primary-600 font-medium'
+                  : 'text-gray-700 hover:bg-gray-100'
+              }`}
+            >
+              <FaBriefcase className="h-5 w-5" />
+              <span>Clients</span>
             </Link>
           </nav>
         </aside>

@@ -5,6 +5,7 @@ import ManageJobs from '../../components/admin/ManageJobs'
 import ManageUsers from '../../components/admin/ManageUsers'
 import ManageResumes from '../../components/admin/ManageResumes'
 import Analytics from '../../components/admin/Analytics'
+import Clients from '../../components/admin/Clients'
 
 const AdminDashboard = () => {
   return (
@@ -15,6 +16,7 @@ const AdminDashboard = () => {
         <Route path="/users" element={<ManageUsers />} />
         <Route path="/resumes" element={<ManageResumes />} />
         <Route path="/analytics" element={<Analytics />} />
+        <Route path="/clients" element={<Clients />} />
       </Routes>
     </AdminLayout>
   )

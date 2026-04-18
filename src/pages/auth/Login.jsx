@@ -7,6 +7,7 @@ import {
   FaLinkedin,
   FaEnvelope,
   FaPhone,
+  FaUserTie,
 } from "react-icons/fa";
 
 const Login = () => {
@@ -25,7 +26,11 @@ const Login = () => {
     if (result.success) {
       // Navigate based on user role
       const isAdmin = email.includes("admin");
-      navigate(isAdmin ? "/admin" : "/candidate");
+      const isRecruiter = email.includes("recruiter");
+      
+      if (isAdmin) navigate("/admin");
+      else if (isRecruiter) navigate("/recruiter/search");
+      else navigate("/candidate");
     }
   };
 
@@ -51,22 +56,46 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-primary-100 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8 bg-white p-8 rounded-xl shadow-lg">
-        <div>
-          <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-            Sign in to Jobs Portal
-          </h2>
-          <p className="mt-2 text-center text-sm text-gray-600">
-            Or{" "}
-            <Link
-              to="/signup"
-              className="font-medium text-primary-600 hover:text-primary-500"
-            >
-              create a new account
-            </Link>
+    <div className="min-h-screen flex bg-white">
+      {/* Left Side - Brand/Illustration */}
+      <div className="hidden lg:flex lg:w-1/2 bg-slate-900 relative items-center justify-center overflow-hidden">
+        {/* Abstract background elements */}
+        <div className="absolute top-0 left-0 w-full h-full opacity-20">
+          <div className="absolute top-[20%] left-[10%] w-64 h-64 rounded-full bg-blue-500 mix-blend-multiply filter blur-3xl animate-blob"></div>
+          <div className="absolute top-[30%] right-[20%] w-72 h-72 rounded-full bg-purple-500 mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
+          <div className="absolute bottom-[20%] left-[30%] w-80 h-80 rounded-full bg-indigo-500 mix-blend-multiply filter blur-3xl animate-blob animation-delay-4000"></div>
+        </div>
+        
+        <div className="relative z-10 p-12 text-center max-w-lg">
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-white/10 backdrop-blur-lg mb-8 shadow-2xl border border-white/20">
+             <FaUserTie className="w-10 h-10 text-white" />
+          </div>
+          <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
+            Elevate Your <br/>Hiring Experience
+          </h1>
+          <p className="text-lg text-slate-300">
+            A premium portal designed for top-tier recruiters and candidates. Discover, connect, and hire the best talent seamlessly.
           </p>
         </div>
+      </div>
+
+      {/* Right Side - Form */}
+      <div className="w-full lg:w-1/2 flex items-center justify-center p-8 sm:p-12">
+        <div className="w-full max-w-md space-y-8">
+          <div>
+            <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">
+              Sign in
+            </h2>
+            <p className="mt-2 text-sm text-slate-500">
+              Don&apos;t have an account?{" "}
+              <Link
+                to="/signup"
+                className="font-semibold text-primary-600 hover:text-primary-500 transition-colors"
+              >
+                Register here
+              </Link>
+            </p>
+          </div>
 
         {/* Demo Credentials */}
         {loginMethod === "email" && (
@@ -95,10 +124,23 @@ const Login = () => {
               >
                 Fill Admin
               </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setEmail("recruiter@example.com");
+                  setPassword("recruiter123");
+                }}
+                className="flex-1 px-3 py-1.5 text-xs bg-green-600 text-white rounded hover:bg-green-700"
+              >
+                Fill Recruiter
+              </button>
             </div>
             <div className="text-xs text-blue-800 space-y-1">
               <p>
                 <strong>Candidate:</strong> candidate@example.com / password123
+              </p>
+              <p>
+                <strong>Recruiter:</strong> recruiter@example.com / recruiter123
               </p>
               <p>
                 <strong>Admin:</strong> admin@example.com / admin123
@@ -131,10 +173,10 @@ const Login = () => {
               setLoginMethod("email");
               setOtpSent(false);
             }}
-            className={`px-4 py-2 rounded-lg font-medium ${
+            className={`px-4 py-2 rounded-lg font-medium transition-colors ${
               loginMethod === "email"
-                ? "bg-primary-600 text-white"
-                : "bg-gray-200 text-gray-700"
+                ? "bg-primary-600 text-white shadow-md shadow-primary-600/20"
+                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
             }`}
           >
             <FaEnvelope className="inline mr-2" />
@@ -145,10 +187,10 @@ const Login = () => {
               setLoginMethod("otp");
               setOtpSent(false);
             }}
-            className={`px-4 py-2 rounded-lg font-medium ${
+            className={`px-4 py-2 rounded-lg font-medium transition-colors ${
               loginMethod === "otp"
-                ? "bg-primary-600 text-white"
-                : "bg-gray-200 text-gray-700"
+                ? "bg-primary-600 text-white shadow-md shadow-primary-600/20"
+                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
             }`}
           >
             <FaPhone className="inline mr-2" />
@@ -158,11 +200,11 @@ const Login = () => {
 
         {/* Email Login Form */}
         {loginMethod === "email" && (
-          <form className="mt-8 space-y-6" onSubmit={handleEmailLogin}>
-            <div className="rounded-md shadow-sm -space-y-px">
+          <form className="mt-8 space-y-5" onSubmit={handleEmailLogin}>
+            <div className="space-y-4">
               <div>
-                <label htmlFor="email" className="sr-only">
-                  Email address
+                <label className="block text-sm font-medium text-slate-700 mb-1">
+                  Email
                 </label>
                 <input
                   id="email"
@@ -170,34 +212,51 @@ const Login = () => {
                   type="email"
                   autoComplete="email"
                   required
-                  className="appearance-none rounded-t-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-primary-500 focus:border-primary-500 focus:z-10 sm:text-sm"
-                  placeholder="Email address"
+                  className="appearance-none relative block w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+                  placeholder="Enter email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                 />
               </div>
               <div>
-                <label htmlFor="password" className="sr-only">
+                <label className="block text-sm font-medium text-slate-700 mb-1">
                   Password
                 </label>
-                <input
-                  id="password"
-                  name="password"
-                  type="password"
-                  autoComplete="current-password"
-                  required
-                  className="appearance-none rounded-b-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-primary-500 focus:border-primary-500 focus:z-10 sm:text-sm"
-                  placeholder="Password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
+                <div className="relative">
+                  <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    autoComplete="current-password"
+                    required
+                    className="appearance-none relative block w-full px-4 py-3 border border-slate-200 rounded-lg text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all"
+                    placeholder="Enter password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                  <div className="absolute inset-y-0 right-0 pr-3 flex items-center text-sm leading-5">
+                     <span className="text-primary-600 hover:text-primary-500 cursor-pointer text-xs font-medium">Forgot Password?</span>
+                  </div>
+                </div>
               </div>
+            </div>
+
+            <div className="flex items-center">
+              <input
+                id="remember-me"
+                name="remember-me"
+                type="checkbox"
+                className="h-4 w-4 text-primary-600 focus:ring-primary-500 border-slate-300 rounded"
+              />
+              <label htmlFor="remember-me" className="ml-2 block text-sm text-slate-600">
+                Remember me
+              </label>
             </div>
 
             <div>
               <button
                 type="submit"
-                className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
+                className="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-semibold rounded-lg text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 shadow-md shadow-primary-600/30 transition-all"
               >
                 Sign in
               </button>
@@ -262,37 +321,41 @@ const Login = () => {
         )}
 
         {/* Social Login */}
-        <div className="mt-6">
-          <div className="relative">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-300" />
+          <div className="mt-6">
+            <div className="relative">
+              <div className="absolute inset-0 flex items-center">
+                <div className="w-full border-t border-slate-200" />
+              </div>
+              <div className="relative flex justify-center text-sm">
+                <span className="px-4 bg-white text-slate-500">
+                  or continue with
+                </span>
+              </div>
             </div>
-            <div className="relative flex justify-center text-sm">
-              <span className="px-2 bg-white text-gray-500">
-                Or continue with
-              </span>
-            </div>
-          </div>
 
-          <div className="mt-6 grid grid-cols-3 gap-3">
-            <button
-              onClick={() => handleSocialLogin("google")}
-              className="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50"
-            >
-              <FaGoogle className="h-5 w-5 text-red-500" />
-            </button>
-            <button
-              onClick={() => handleSocialLogin("github")}
-              className="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50"
-            >
-              <FaGithub className="h-5 w-5 text-gray-900" />
-            </button>
-            <button
-              onClick={() => handleSocialLogin("linkedin")}
-              className="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50"
-            >
-              <FaLinkedin className="h-5 w-5 text-blue-600" />
-            </button>
+            <div className="mt-6 flex justify-center space-x-6">
+              <button
+                onClick={() => handleSocialLogin("google")}
+                className="inline-flex justify-center p-3 border border-slate-200 rounded-full shadow-sm bg-white text-sm font-medium text-slate-500 hover:bg-slate-50 transition-colors"
+              >
+                <span className="sr-only">Sign in with Google</span>
+                <FaGoogle className="h-6 w-6 text-red-500" />
+              </button>
+              <button
+                onClick={() => handleSocialLogin("github")}
+                className="inline-flex justify-center p-3 border border-slate-200 rounded-full shadow-sm bg-white text-sm font-medium text-slate-500 hover:bg-slate-50 transition-colors"
+              >
+                <span className="sr-only">Sign in with GitHub</span>
+                <FaGithub className="h-6 w-6 text-slate-900" />
+              </button>
+              <button
+                onClick={() => handleSocialLogin("linkedin")}
+                className="inline-flex justify-center p-3 border border-slate-200 rounded-full shadow-sm bg-white text-sm font-medium text-slate-500 hover:bg-slate-50 transition-colors"
+              >
+                <span className="sr-only">Sign in with LinkedIn</span>
+                <FaLinkedin className="h-6 w-6 text-blue-600" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

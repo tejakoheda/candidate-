@@ -2,8 +2,6 @@ import { useState, useEffect } from "react";
 import { useAuth } from "../../context/AuthContext";
 import {
   FaMapMarkerAlt,
-  FaPhone,
-  FaEnvelope,
   FaBriefcase,
   FaGraduationCap,
   FaCode,
@@ -11,18 +9,13 @@ import {
   FaPlus,
   FaCheck,
   FaEye,
-  FaLinkedin,
-  FaGithub,
-  FaGlobe,
   FaCamera,
-  FaEllipsisH,
   FaUserFriends,
   FaBookmark,
   FaChevronRight,
   FaLock,
   FaStar,
   FaCertificate,
-  FaTrophy,
 } from "react-icons/fa";
 import toast from "react-hot-toast";
 
@@ -306,7 +299,7 @@ const ProfilePage = () => {
             <FaUserFriends className="h-5 w-5 text-gray-500 mt-0.5 flex-shrink-0" />
             <div>
               <p className="font-bold text-gray-900">{profile.profileViews || 142} profile views</p>
-              <p className="text-sm text-gray-500">Discover who's viewed your profile.</p>
+              <p className="text-sm text-gray-500">Discover who&apos;s viewed your profile.</p>
             </div>
           </div>
           <div className="flex items-start gap-3 p-3 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer">
@@ -320,7 +313,7 @@ const ProfilePage = () => {
             <FaStar className="h-5 w-5 text-gray-500 mt-0.5 flex-shrink-0" />
             <div>
               <p className="font-bold text-gray-900">12 post impressions</p>
-              <p className="text-sm text-gray-500">Check out who's engaging with your posts.</p>
+              <p className="text-sm text-gray-500">Check out who&apos;s engaging with your posts.</p>
             </div>
           </div>
         </div>
@@ -456,14 +449,57 @@ const ProfilePage = () => {
       </div>
 
       {/* ============ CERTIFICATIONS & LICENSES ============ */}
-      {profile.certifications?.length > 0 && (
-        <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
-          <div className="flex justify-between items-center mb-5">
-            <h2 className="text-lg font-semibold text-gray-900">Licenses & Certifications</h2>
-            <button className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-colors">
-              <FaPlus className="h-4 w-4" />
-            </button>
+      <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <div className="flex justify-between items-center mb-5">
+          <h2 className="text-lg font-semibold text-gray-900">Licenses & Certifications</h2>
+          <button 
+            onClick={() => setEditing("add_certification")}
+            className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-colors"
+          >
+            <FaPlus className="h-4 w-4" />
+          </button>
+        </div>
+
+        {editing === "add_certification" && (
+          <div className="mb-6 p-4 border border-gray-200 rounded-lg bg-gray-50">
+            <h3 className="font-semibold text-gray-800 mb-3">Add New Certification</h3>
+            <div className="space-y-3">
+              <input type="text" id="cert_name" placeholder="Certificate Name (e.g. AWS Certified)" className="w-full border px-3 py-2 rounded-lg text-sm" />
+              <input type="text" id="cert_issuer" placeholder="Issuing Organization (e.g. Amazon)" className="w-full border px-3 py-2 rounded-lg text-sm" />
+              <input type="text" id="cert_year" placeholder="Year Issued" className="w-full border px-3 py-2 rounded-lg text-sm" />
+              <input type="text" id="cert_link" placeholder="Credential URL or Upload Link (Optional)" className="w-full border px-3 py-2 rounded-lg text-sm" />
+              <div className="flex gap-2 pt-2">
+                <button
+                  onClick={() => {
+                    const newCert = {
+                      name: document.getElementById('cert_name').value,
+                      issuer: document.getElementById('cert_issuer').value,
+                      year: document.getElementById('cert_year').value,
+                      link: document.getElementById('cert_link').value
+                    };
+                    if (newCert.name && newCert.issuer) {
+                      const updatedCerts = profile.certifications ? [...profile.certifications, newCert] : [newCert];
+                      saveProfile({ certifications: updatedCerts });
+                    } else {
+                      alert("Name and Issuer are required");
+                    }
+                  }}
+                  className="px-4 py-2 bg-primary-600 text-white rounded-lg text-sm font-medium hover:bg-primary-700"
+                >
+                  Save
+                </button>
+                <button
+                  onClick={() => setEditing(null)}
+                  className="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg text-sm font-medium hover:bg-gray-300"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
           </div>
+        )}
+
+        {(profile.certifications?.length > 0) ? (
           <div className="space-y-0">
             {profile.certifications.map((cert, idx) => (
               <div key={idx} className={`flex gap-4 ${idx !== 0 ? "pt-5" : ""} ${idx !== profile.certifications.length - 1 ? "pb-5 border-b border-gray-100" : ""}`}>
@@ -476,12 +512,21 @@ const ProfilePage = () => {
                   <h3 className="font-semibold text-gray-900">{cert.name}</h3>
                   <p className="text-gray-700 text-sm">{cert.issuer}</p>
                   <p className="text-gray-500 text-sm">Issued {cert.year}</p>
+                  {cert.link && (
+                    <a href={cert.link} target="_blank" rel="noreferrer" className="inline-block mt-2 px-3 py-1 bg-gray-100 text-gray-700 text-[10px] font-bold uppercase rounded hover:bg-gray-200 transition-colors">
+                      Show credential
+                    </a>
+                  )}
                 </div>
               </div>
             ))}
           </div>
-        </div>
-      )}
+        ) : (
+          <div className="text-center py-6 text-gray-500 text-sm border-t border-dashed">
+            No certifications added yet.
+          </div>
+        )}
+      </div>
 
       {/* ============ SKILLS SECTION ============ */}
       <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-6">

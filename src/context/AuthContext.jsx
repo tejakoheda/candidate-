@@ -48,18 +48,24 @@ export const AuthProvider = ({ children }) => {
   const login = async (email, password) => {
     try {
       // Simulate API call - replace with actual API endpoint
+      /*
       const response = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
+      */
 
       // For demo purposes, create a mock token
       if (email && password) {
-        const payload = {
-          id: Date.now(),
-          email,
-          role: email.includes("admin") ? "admin" : "candidate",
+          let role = "candidate";
+          if (email.includes("admin")) role = "admin";
+          else if (email.includes("recruiter")) role = "recruiter";
+
+          const payload = {
+            id: Date.now(),
+            email,
+            role,
           exp: Math.floor(Date.now() / 1000) + 86400, // 24 hours in seconds
         };
         const mockToken = createMockJWT(payload);
@@ -168,6 +174,7 @@ export const AuthProvider = ({ children }) => {
     logout,
     loading,
     isAdmin: user?.role === "admin",
+    isRecruiter: user?.role === "recruiter",
   };
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

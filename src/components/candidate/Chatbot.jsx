@@ -1,7 +1,9 @@
 import { useState, useRef, useEffect } from 'react'
-import { FaRobot, FaPaperPlane, FaUser } from 'react-icons/fa'
+import { FaRobot, FaPaperPlane, FaUser, FaArrowLeft } from 'react-icons/fa'
+import { useNavigate } from 'react-router-dom'
 
 const Chatbot = () => {
+  const navigate = useNavigate();
   const [messages, setMessages] = useState([
     {
       id: 1,
@@ -60,11 +62,17 @@ const Chatbot = () => {
 
   return (
     <div className="h-[calc(100vh-12rem)] flex flex-col bg-white rounded-lg shadow-md">
-      <div className="p-4 border-b bg-primary-600 text-white rounded-t-lg">
+      <div className="p-4 border-b bg-primary-600 text-white rounded-t-lg flex items-center justify-between">
         <div className="flex items-center gap-2">
           <FaRobot className="h-5 w-5" />
           <h2 className="text-lg font-semibold">AI Assistant</h2>
         </div>
+        <button 
+          onClick={() => navigate(-1)}
+          className="flex items-center gap-1 hover:bg-primary-700 px-3 py-1.5 rounded-lg transition-colors text-sm font-medium"
+        >
+          <FaArrowLeft /> Back
+        </button>
       </div>
 
       <div className="flex-1 overflow-y-auto p-4 space-y-4">

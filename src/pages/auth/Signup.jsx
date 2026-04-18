@@ -7,9 +7,12 @@ const Signup = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
+    phone: '',
     password: '',
     confirmPassword: '',
     role: 'candidate',
+    companyName: '',
+    hiringType: 'company',
   })
   const { signup, socialLogin } = useAuth()
   const navigate = useNavigate()
@@ -45,9 +48,9 @@ const Signup = () => {
             Create your account
           </h2>
           <p className="mt-2 text-center text-sm text-gray-600">
-            Or{' '}
+            Already have an account?{' '}
             <Link to="/login" className="font-medium text-primary-600 hover:text-primary-500">
-              sign in to your account
+              Login
             </Link>
           </p>
         </div>
@@ -100,6 +103,55 @@ const Signup = () => {
                 <option value="recruiter">Recruiter</option>
               </select>
             </div>
+            {formData.role === 'recruiter' && (
+              <>
+                <div>
+                  <label htmlFor="phone" className="block text-sm font-medium text-gray-700">
+                    Phone Number
+                  </label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    required
+                    className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+                    placeholder="+1 234 567 8900"
+                    value={formData.phone}
+                    onChange={handleChange}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="companyName" className="block text-sm font-medium text-gray-700">
+                    Company Name
+                  </label>
+                  <input
+                    id="companyName"
+                    name="companyName"
+                    type="text"
+                    required
+                    className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+                    placeholder="Your Company Inc."
+                    value={formData.companyName}
+                    onChange={handleChange}
+                  />
+                </div>
+                <div>
+                  <label htmlFor="hiringType" className="block text-sm font-medium text-gray-700">
+                    Hiring Type
+                  </label>
+                  <select
+                    id="hiringType"
+                    name="hiringType"
+                    className="mt-1 block w-full px-3 py-2 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500 sm:text-sm"
+                    value={formData.hiringType}
+                    onChange={handleChange}
+                  >
+                    <option value="company">Company</option>
+                    <option value="consultancy">Consultancy</option>
+                  </select>
+                </div>
+              </>
+            )}
             <div>
               <label htmlFor="password" className="block text-sm font-medium text-gray-700">
                 Password
@@ -139,7 +191,7 @@ const Signup = () => {
               type="submit"
               className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500"
             >
-              Sign up
+              Create Account
             </button>
           </div>
         </form>

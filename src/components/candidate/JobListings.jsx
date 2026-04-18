@@ -25,7 +25,7 @@ import {
   FaExclamationTriangle,
 } from "react-icons/fa";
 import toast from "react-hot-toast";
-import { getAllJobs, getJobsByCategory, getJobCountByCategory, categories } from "../../data/jobs";
+import { getJobsByCategory, getJobCountByCategory, categories } from "../../data/jobs";
 
 // Map icon names to actual icon components
 const iconMap = {

@@ -29,8 +29,6 @@ const ManageJobs = () => {
     },
   ])
 
-  const [showModal, setShowModal] = useState(false)
-  const [editingJob, setEditingJob] = useState(null)
 
   const toggleJobStatus = (id) => {
     setJobs(
@@ -54,8 +52,7 @@ const ManageJobs = () => {
         <h1 className="text-3xl font-bold text-gray-900">Manage Jobs</h1>
         <button
           onClick={() => {
-            setEditingJob(null)
-            setShowModal(true)
+            alert('Add job feature coming soon!')
           }}
           className="flex items-center gap-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700"
         >

@@ -8,6 +8,9 @@ import Notifications from "../../components/candidate/Notifications";
 import Chatbot from "../../components/candidate/Chatbot";
 import ResumeUpload from "../../components/candidate/ResumeUpload";
 import ProfilePage from "../../components/candidate/ProfilePage";
+import ResumeBuilder from "./ResumeBuilder";
+import HikeCalculator from "../../components/HikeCalculator";
+import InterviewQuestions from "./InterviewQuestions";
 
 const CandidateDashboard = () => {
   return (
@@ -21,6 +24,9 @@ const CandidateDashboard = () => {
         <Route path="/notifications" element={<Notifications />} />
         <Route path="/chatbot" element={<Chatbot />} />
         <Route path="/upload-resume" element={<ResumeUpload />} />
+        <Route path="/resume-builder" element={<ResumeBuilder />} />
+        <Route path="/hike-calculator" element={<HikeCalculator />} />
+        <Route path="/interview-questions" element={<InterviewQuestions />} />
       </Routes>
     </CandidateLayout>
   );

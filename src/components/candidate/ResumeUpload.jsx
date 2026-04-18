@@ -5,7 +5,6 @@ import toast from 'react-hot-toast'
 const ResumeUpload = () => {
   const [file, setFile] = useState(null)
   const [uploading, setUploading] = useState(false)
-  const [uploaded, setUploaded] = useState(false)
   const [extractedData, setExtractedData] = useState(null)
 
   const handleFileChange = (e) => {
@@ -15,7 +14,6 @@ const ResumeUpload = () => {
           selectedFile.type === 'application/msword' ||
           selectedFile.type === 'application/vnd.openxmlformats-officedocument.wordprocessingml.document') {
         setFile(selectedFile)
-        setUploaded(false)
         setExtractedData(null)
       } else {
         toast.error('Please upload a PDF or Word document')
@@ -62,7 +60,6 @@ const ResumeUpload = () => {
       }
 
       setExtractedData(mockExtractedData)
-      setUploaded(true)
       setUploading(false)
       toast.success('Resume uploaded and processed successfully!')
     }, 2000)
@@ -76,7 +73,6 @@ const ResumeUpload = () => {
 
   const handleReject = () => {
     setExtractedData(null)
-    setUploaded(false)
     setFile(null)
     toast('Resume rejected. You can upload a new one.')
   }
