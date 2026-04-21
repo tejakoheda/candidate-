@@ -3,6 +3,9 @@ import { FaRobot, FaPaperPlane, FaUser, FaArrowLeft } from 'react-icons/fa'
 import { useNavigate } from 'react-router-dom'
 
 const Chatbot = () => {
+  // DISABLED - Component disabled but code preserved
+  return null;
+
   const navigate = useNavigate();
   const [messages, setMessages] = useState([
     {

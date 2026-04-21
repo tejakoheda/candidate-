@@ -13,6 +13,9 @@ const PREDEFINED_QA = [
 ];
 
 const Chatbot = () => {
+  // DISABLED - Component disabled but code preserved
+  return null;
+
   const [isOpen, setIsOpen] = useState(false);
   const [step, setStep] = useState('main'); // 'main' or 'chat'
   const [messages, setMessages] = useState([

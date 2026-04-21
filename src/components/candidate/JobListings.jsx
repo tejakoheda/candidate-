@@ -86,6 +86,9 @@ const categoryTagColors = {
   "Data Engineer": "bg-amber-100 text-amber-700 border border-amber-200",
 };
 
+// Set to false to keep the Auto Apply banner code in place but prevent it from rendering.
+const SHOW_AUTO_APPLY_BANNER = false;
+
 // ============ AUTO APPLY CONFIRMATION MODAL ============
 const AutoApplyModal = ({ job, profile, onConfirm, onCancel }) => {
   const [applying, setApplying] = useState(false);
@@ -416,89 +419,91 @@ const JobListings = () => {
   return (
     <div>
       {/* ============ AUTO APPLY BANNER ============ */}
-      <div
-        className={`mb-6 rounded-2xl p-5 transition-all duration-300 ${
-          autoApplyEnabled
-            ? "bg-gradient-to-r from-primary-600 via-blue-600 to-cyan-500 shadow-lg shadow-primary-200"
-            : "bg-white border-2 border-dashed border-gray-200"
-        }`}
-      >
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-4">
-            <div
-              className={`h-12 w-12 rounded-xl flex items-center justify-center ${
+      {SHOW_AUTO_APPLY_BANNER && (
+        <div
+          className={`mb-6 rounded-2xl p-5 transition-all duration-300 ${
+            autoApplyEnabled
+              ? "bg-gradient-to-r from-primary-600 via-blue-600 to-cyan-500 shadow-lg shadow-primary-200"
+              : "bg-white border-2 border-dashed border-gray-200"
+          }`}
+        >
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div
+                className={`h-12 w-12 rounded-xl flex items-center justify-center ${
+                  autoApplyEnabled
+                    ? "bg-white/20 text-white"
+                    : "bg-gray-100 text-gray-400"
+                }`}
+              >
+                <FaBolt className={`h-6 w-6 ${autoApplyEnabled ? "animate-pulse" : ""}`} />
+              </div>
+              <div>
+                <h3
+                  className={`text-lg font-bold ${
+                    autoApplyEnabled ? "text-white" : "text-gray-900"
+                  }`}
+                >
+                  Auto Apply
+                </h3>
+                <p
+                  className={`text-sm ${
+                    autoApplyEnabled ? "text-white/80" : "text-gray-500"
+                  }`}
+                >
+                  {autoApplyEnabled
+                    ? "Enabled — Click Quick Apply to instantly apply using your profile & resume"
+                    : "Enable to apply instantly with your profile info — no forms to fill!"}
+                </p>
+              </div>
+            </div>
+
+            {/* Toggle Button */}
+            <button
+              onClick={toggleAutoApply}
+              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 ${
                 autoApplyEnabled
-                  ? "bg-white/20 text-white"
-                  : "bg-gray-100 text-gray-400"
+                  ? "bg-white text-primary-600 hover:bg-white/90 shadow-md"
+                  : "bg-primary-600 text-white hover:bg-primary-700 shadow-md shadow-primary-200"
               }`}
             >
-              <FaBolt className={`h-6 w-6 ${autoApplyEnabled ? "animate-pulse" : ""}`} />
-            </div>
-            <div>
-              <h3
-                className={`text-lg font-bold ${
-                  autoApplyEnabled ? "text-white" : "text-gray-900"
-                }`}
-              >
-                Auto Apply
-              </h3>
-              <p
-                className={`text-sm ${
-                  autoApplyEnabled ? "text-white/80" : "text-gray-500"
-                }`}
-              >
-                {autoApplyEnabled
-                  ? "Enabled — Click Quick Apply to instantly apply using your profile & resume"
-                  : "Enable to apply instantly with your profile info — no forms to fill!"}
-              </p>
-            </div>
+              {autoApplyEnabled ? (
+                <>
+                  <FaToggleOn className="h-5 w-5" />
+                  <span>ON</span>
+                </>
+              ) : (
+                <>
+                  <FaToggleOff className="h-5 w-5" />
+                  <span>Enable</span>
+                </>
+              )}
+            </button>
           </div>
 
-          {/* Toggle Button */}
-          <button
-            onClick={toggleAutoApply}
-            className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm transition-all duration-200 ${
-              autoApplyEnabled
-                ? "bg-white text-primary-600 hover:bg-white/90 shadow-md"
-                : "bg-primary-600 text-white hover:bg-primary-700 shadow-md shadow-primary-200"
-            }`}
-          >
-            {autoApplyEnabled ? (
-              <>
-                <FaToggleOn className="h-5 w-5" />
-                <span>ON</span>
-              </>
-            ) : (
-              <>
-                <FaToggleOff className="h-5 w-5" />
-                <span>Enable</span>
-              </>
-            )}
-          </button>
+          {/* Auto Apply active info bar */}
+          {autoApplyEnabled && profile && (
+            <div className="mt-4 pt-4 border-t border-white/20 flex items-center gap-6 text-sm text-white/80">
+              <span className="flex items-center gap-1.5">
+                <FaUser className="h-3 w-3" />
+                {profile.fullName}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <FaEnvelope className="h-3 w-3" />
+                {profile.email || "user@email.com"}
+              </span>
+              <span className="flex items-center gap-1.5">
+                <FaFileAlt className="h-3 w-3" />
+                Resume attached
+              </span>
+              <span className="flex items-center gap-1.5">
+                <FaCode className="h-3 w-3" />
+                {profile.skills?.length || 0} skills
+              </span>
+            </div>
+          )}
         </div>
-
-        {/* Auto Apply active info bar */}
-        {autoApplyEnabled && profile && (
-          <div className="mt-4 pt-4 border-t border-white/20 flex items-center gap-6 text-sm text-white/80">
-            <span className="flex items-center gap-1.5">
-              <FaUser className="h-3 w-3" />
-              {profile.fullName}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <FaEnvelope className="h-3 w-3" />
-              {profile.email || "user@email.com"}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <FaFileAlt className="h-3 w-3" />
-              Resume attached
-            </span>
-            <span className="flex items-center gap-1.5">
-              <FaCode className="h-3 w-3" />
-              {profile.skills?.length || 0} skills
-            </span>
-          </div>
-        )}
-      </div>
+      )}
 
       {/* Page Header */}
       <div className="mb-8">

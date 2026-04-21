@@ -4,6 +4,7 @@ import { useAuth } from "../../context/AuthContext";
 import {
   FaSearch,
   FaBell,
+  FaBolt,
   FaRobot,
   FaUpload,
   FaHome,
@@ -11,7 +12,7 @@ import {
   FaSignOutAlt,
   FaUserShield,
   FaFileAlt,
-  FaMapMarkerAlt,
+  FaMapMarkerAlt, 
   FaBookmark,
   FaFilePdf,
   FaChartLine,
@@ -125,14 +126,15 @@ const CandidateLayout = ({ children }) => {
                 )}
               </div>
 
-              {/* Chatbot */}
-              <Link
-                to="/candidate/chatbot"
+              {/* Auto Apply */}
+              <button
+                onClick={() => navigate("/candidate/auto-apply")}
                 className="flex flex-col items-center px-3 py-1 text-xs text-gray-500 hover:text-gray-700"
+                title="Auto Apply"
               >
-                <FaRobot className="h-5 w-5 mb-0.5" />
-                <span>AI</span>
-              </Link>
+                <FaBolt className="h-5 w-5 mb-0.5" />
+                <span>Auto Apply</span>
+              </button>
 
               {/* Hike Calculator */}
               <div className="relative flex items-center justify-center ml-2 mr-3 pb-1">
@@ -323,7 +325,7 @@ const CandidateLayout = ({ children }) => {
                   <FaBell className="h-4 w-4" />
                   <span>Notifications</span>
                 </Link>
-                <Link
+                {/* {DISABLED - AI Assistant link disabled but code preserved               <Link
                   to="/candidate/chatbot"
                   className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
                     isActive("/candidate/chatbot")
@@ -331,9 +333,10 @@ const CandidateLayout = ({ children }) => {
                       : "text-gray-700 hover:bg-gray-50"
                   }`}
                 >
-                  <FaRobot className="h-4 w-4" />
+                 <FaRobot className="h-4 w-4" />
                   <span>AI Assistant</span>
                 </Link>
+                } */}
                 <Link
                   to="/candidate/upload-resume"
                   className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
@@ -344,6 +347,17 @@ const CandidateLayout = ({ children }) => {
                 >
                   <FaUpload className="h-4 w-4" />
                   <span>Upload Resume</span>
+                </Link>
+                <Link
+                  to="/candidate/auto-apply"
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors ${
+                    isActive("/candidate/auto-apply")
+                      ? "bg-primary-50 text-primary-600 font-medium"
+                      : "text-gray-700 hover:bg-gray-50"
+                  }`}
+                >
+                  <FaBolt className="h-4 w-4" />
+                  <span>Auto Apply</span>
                 </Link>
                 <Link
                   to="/candidate/resume-builder"
