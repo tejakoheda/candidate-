@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
+import SubscriptionModal from "./SubscriptionModal"; // Import added
 import {
   FaSearch,
   FaBell,
@@ -15,6 +16,7 @@ import {
   FaBookmark,
   FaFilePdf,
   FaChartLine,
+  FaLock, // Icon added
 } from "react-icons/fa";
 
 const CandidateLayout = ({ children }) => {
@@ -23,6 +25,11 @@ const CandidateLayout = ({ children }) => {
   const location = useLocation();
   const [showNotifications, setShowNotifications] = useState(false);
   const [profile, setProfile] = useState(null);
+
+  // --- SUBSCRIPTION CHECK BOOLEAN ---
+  // Set to 'false' to show the locked state and popup
+  const isPremiumUser = true;
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
     const savedProfile = localStorage.getItem("userProfile");
@@ -40,6 +47,16 @@ const CandidateLayout = ({ children }) => {
     }
   }, [location]);
 
+  // Function to handle the Locked Click
+  const handleProtectedAction = (e, path) => {
+    if (!isPremiumUser && path === "/candidate/auto-apply") {
+      if (e) e.preventDefault(); // Stop navigation
+      setIsModalOpen(true); // Show Popup
+      return false;
+    }
+    return true;
+  };
+
   const handleLogout = () => {
     logout();
     navigate("/login");
@@ -49,6 +66,11 @@ const CandidateLayout = ({ children }) => {
 
   return (
     <div className="min-h-screen bg-gray-100 font-sans">
+      <SubscriptionModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+      />
+
       {/* Header */}
       <header className="bg-white shadow-sm border-b sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -62,6 +84,7 @@ const CandidateLayout = ({ children }) => {
               </Link>
             </div>
 
+            {/* Search Bar */}
             <div className="flex-1 max-w-xl mx-8">
               <div className="relative">
                 <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
@@ -74,6 +97,7 @@ const CandidateLayout = ({ children }) => {
               </div>
             </div>
 
+            {/* Right Side Icons */}
             <div className="flex items-center gap-1">
               <Link
                 to="/candidate"
@@ -120,13 +144,25 @@ const CandidateLayout = ({ children }) => {
                 )}
               </div>
 
+              {/* UPDATED NAV BAR AUTO APPLY */}
               <button
-                onClick={() => navigate("/candidate/auto-apply")}
-                className="animate-shine glow-btn flex flex-col items-center px-5 py-1 mx-2 text-xs font-bold bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-lg shadow-lg hover:scale-105 transition-all border border-white/20"
-                title="Auto Apply AI"
+                onClick={(e) =>
+                  handleProtectedAction(e, "/candidate/auto-apply") &&
+                  navigate("/candidate/auto-apply")
+                }
+                className={`animate-shine glow-btn flex flex-col items-center px-5 py-1 mx-2 text-xs font-bold rounded-lg shadow-lg shadow-red-600 transition-all border border-white/20 
+                  ${
+                    isPremiumUser
+                      ? "bg-gradient-to-br from-blue-600 to-indigo-700 text-white"
+                      : "bg-yellow-500 text-white-500 red-[0.5] "
+                  }`}
               >
-                <FaBolt className="h-4 w-4 mb-0.5 text-yellow-300" />
-                <span>Auto Apply</span>
+                {isPremiumUser ? (
+                  <FaBolt className="h-4 w-4 mb-0.5 text-yellow-300" />
+                ) : (
+                  <FaLock className="h-4 w-4 mb-0.5  " />
+                )}
+                <span>{isPremiumUser ? "Auto Apply" : "Auto Apply"}</span>
               </button>
 
               <div className="relative flex items-center justify-center ml-2 mr-3">
@@ -177,12 +213,7 @@ const CandidateLayout = ({ children }) => {
 
       {/* Body */}
       <div className="max-w-7xl mx-auto flex gap-5 px-4 sm:px-6 lg:px-8 py-5">
-        {/* ========== LEFT SIDEBAR WITH SCROLL BAR ========== */}
         <aside className="w-64 flex-shrink-0">
-          {/* 'h-[calc(100vh-80px)]' sets height relative to viewport minus header.
-            'overflow-y-auto' adds the scroll bar.
-            'scrollbar-hide' or custom css can be used to style it.
-          */}
           <div className="sticky top-20 h-[calc(100vh-100px)] overflow-y-auto pr-2 space-y-4 custom-scrollbar">
             <div className="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
               <div className="h-16 bg-gradient-to-r from-primary-600 via-blue-500 to-cyan-400"></div>
@@ -247,7 +278,6 @@ const CandidateLayout = ({ children }) => {
                     icon: <FaChartLine />,
                     label: "Interview Prep",
                   },
-                  // Adding more items to demonstrate scrolling
                   {
                     to: "/candidate/settings",
                     icon: <FaUserShield />,
@@ -262,14 +292,21 @@ const CandidateLayout = ({ children }) => {
                   <Link
                     key={item.to}
                     to={item.to}
-                    className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors font-medium ${
+                    onClick={(e) => handleProtectedAction(e, item.to)}
+                    className={`flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-sm transition-colors font-medium ${
                       isActive(item.to)
                         ? "bg-primary-50 text-primary-600"
                         : "text-gray-700 hover:bg-gray-50"
                     }`}
                   >
-                    <span className="h-4 w-4">{item.icon}</span>
-                    <span>{item.label}</span>
+                    <div className="flex items-center gap-3">
+                      <span className="h-4 w-4">{item.icon}</span>
+                      <span>{item.label}</span>
+                    </div>
+                    {/* Lock Icon in sidebar if it's auto-apply and user isn't premium */}
+                    {item.to === "/candidate/auto-apply" && !isPremiumUser && (
+                      <FaLock className="text-slate-400 text-[10px]" />
+                    )}
                   </Link>
                 ))}
               </nav>
